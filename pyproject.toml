@@ -1,0 +1,64 @@
+[project]
+name = "pigeon"
+version = "0.1.0"
+description = "Document Q&A with pgvector"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlalchemy[asyncio]>=2.0.0",
+    "pgvector>=0.3.0",
+    "alembic>=1.13.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "sentence-transformers>=2.2.0",
+    "pymupdf>=1.24.0",
+    "langchain-text-splitters>=0.3.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+    "rich>=13.7.0",
+    "typer>=0.12.0",
+    "asyncpg>=0.31.0",
+]
+
+[project.scripts]
+pigeon = "pigeon.main:app"
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.7.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "N",      # pep8-naming
+    "UP",     # pyupgrade
+    "B",      # flake8-bugbear
+    "C4",     # flake8-comprehensions
+    "SIM",    # flake8-simplify
+]
+ignore = [
+    "B008",   # Function calls in argument defaults (common pattern in Typer/FastAPI)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pigeon"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "ty>=0.0.11",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["pigeon"]
