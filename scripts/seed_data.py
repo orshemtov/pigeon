@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
-from pigeon.database import async_session_maker
+from pigeon.db import async_session_maker
 from pigeon.document_loader import chunk_text, load_document
 from pigeon.embeddings import generate_embeddings_batch
 from pigeon.models import Chunk, Document

@@ -13,7 +13,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
 from pigeon.config import settings
-from pigeon.database import async_session_maker
+from pigeon.db import async_session_maker
 from pigeon.document_loader import chunk_text, load_document
 from pigeon.embeddings import generate_embedding, generate_embeddings_batch
 from pigeon.models import Chunk, Document
